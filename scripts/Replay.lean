@@ -17,16 +17,26 @@ changes: the `prelude` keyword is dropped, it lives in the namespace `Lean.MinMa
 and it replays into a `Kernel.Environment` instead of an elaborator `Environment`.
 
 `main` imports Mathlib and, separately, the module holding the final theorems. It collects
-every constant reachable from `astra_runtime`, `astra_minmax` and `astra_eventual` (types,
-definition bodies and proofs, inductive types with their constructors and recursors) that
-Mathlib does not already contain. It rejects unsafe or partial constants and any axiom other
+every constant reachable from the roots `astra_runtime`, `astra_minmax`, `astra_eventual`
+and `outputBits_injective` (types, definition bodies and proofs, inductive types with their
+constructors and recursors). It rejects unsafe or partial constants and any axiom other
 than `propext`, `Classical.choice` and `Quot.sound` among all reachable constants, Mathlib's
-included. It then sends every collected constant to the kernel, on top of Mathlib's
-environment, and checks that the three theorems come out as kernel-checked theorems.
+included. It then sends every collected constant that is declared above Mathlib to the
+kernel, on top of Mathlib's environment, and checks that the four roots come out as
+kernel-checked theorems.
+
+A constant counts as Mathlib's when the module that declares it is one of the modules that
+`import Mathlib` loads (Mathlib and its dependencies: Batteries, Aesop, Qq, ProofWidgets,
+Plausible, ImportGraph, LeanSearchClient, Lean, Init, Std, Lake and so on). The decision
+uses the declaring module, not the constant's name, so a constant of this release cannot
+pass as Mathlib's by borrowing a Mathlib name.
 
 With the argument `--all`
 (`lake env lean --run scripts/Replay.lean --all`), it replays every safe declaration of
-every module above Mathlib, not only those the final theorems depend on.
+every module above Mathlib, not only those the roots depend on. It skips unsafe and partial
+declarations, and fails unless every skipped declaration is an auxiliary definition that
+the compiler generated (a name component `_cstage1`, `_cstage2`, `_unsafe_rec`,
+`_elambda_<i>` or `_spec_<i>`); these are code-generation artefacts, not part of any proof.
 
 Mathlib's own declarations are taken from its `.olean` files and are not re-checked here.
 -/
@@ -179,20 +189,36 @@ end Lean.MinMaxReplay
 
 open Lean
 
-/-- The final theorems. -/
+/-- The final theorems, and the lemma that the output encoding is injective. -/
 def roots : List Name :=
   [`CorrelationClustering.Astra.Exec.Bits.Radial.Device.astra_runtime,
    `CorrelationClustering.Astra.Exec.Bits.Radial.Device.astra_minmax,
-   `CorrelationClustering.Astra.Exec.Bits.Radial.Device.astra_eventual]
+   `CorrelationClustering.Astra.Exec.Bits.Radial.Device.astra_eventual,
+   `CorrelationClustering.Astra.Exec.Bits.Radial.Device.outputBits_injective]
 
 def allowedAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+/-- Names of the auxiliary definitions that Lean's compiler generates (`_cstage1`,
+`_cstage2`, `_unsafe_rec`, `_elambda_<i>`, `_spec_<i>`). -/
+def isCompilerAux : Name → Bool
+  | .str p s => s == "_cstage1" || s == "_cstage2" || s == "_unsafe_rec" ||
+      "_elambda_".isPrefixOf s || "_spec_".isPrefixOf s || isCompilerAux p
+  | .num p _ => isCompilerAux p
+  | .anonymous => false
 
 def main (args : List String) : IO UInt32 := do
   let all := args.contains "--all"
   initSearchPath (← findSysroot)
   let base ← importModules #[{module := `Mathlib}] {}
   let env ← importModules #[{module := `MinMaxCorrelationClustering.Eventual}] {}
-  -- Everything reachable from the final theorems, Mathlib included.
+  -- The modules that `import Mathlib` loads: Mathlib and its dependencies.
+  let baseModules : NameSet := base.header.moduleNames.foldl (·.insert ·) {}
+  -- Whether a constant of `env` is declared in one of those modules.
+  let isBase (n : Name) : Bool :=
+    match env.getModuleIdxFor? n with
+    | some idx => baseModules.contains env.header.moduleNames[idx.toNat]!
+    | none => false
+  -- Everything reachable from the roots, Mathlib included.
   let mut pending := roots
   let mut reached : Std.HashMap Name ConstantInfo := {}
   let mut axioms : Array Name := #[]
@@ -213,35 +239,37 @@ def main (args : List String) : IO UInt32 := do
     if let .ctorInfo c := ci then pending := c.induct :: pending
     if let .recInfo r := ci then pending := r.all ++ pending
     if let .quotInfo _ := ci then pending := [`Eq, `Eq.refl] ++ pending
-  -- The part above Mathlib.
+  -- The part above Mathlib, decided by the declaring module.
   let mut fresh : Std.HashMap Name ConstantInfo := {}
   let mut modules : NameSet := {}
   for (n, ci) in reached.toList do
-    unless base.contains n do
+    unless isBase n do
       fresh := fresh.insert n ci
       if let some idx := env.getModuleIdxFor? n then
         modules := modules.insert env.header.moduleNames[idx.toNat]!
-  IO.println s!"{reached.size} constants reachable from the final theorems; {fresh.size} of them are above Mathlib, in {modules.size} modules."
+  IO.println s!"{reached.size} constants reachable from the roots; {fresh.size} of them are declared above Mathlib, in {modules.size} modules."
   IO.println s!"Axioms reached: {axioms.qsort (·.toString < ·.toString)}"
   if all then
     let mut count := 0
     let mut skipped := 0
     for mod in env.header.moduleNames, data in env.header.moduleData do
-      if !base.header.moduleNames.contains mod then
+      if !baseModules.contains mod then
         count := count + 1
         for ci in data.constants do
           if ci.isUnsafe || ci.isPartial then
+            unless isCompilerAux ci.name do
+              throw <| IO.userError s!"unsafe or partial declaration {ci.name}"
             skipped := skipped + 1
           else
             if let .axiomInfo _ := ci then
               throw <| IO.userError s!"unexpected axiom {ci.name}"
             fresh := fresh.insert ci.name ci
-    IO.println s!"--all: replaying {fresh.size} safe declarations from {count} modules above Mathlib ({skipped} unsafe or partial declarations skipped)."
+    IO.println s!"--all: replaying {fresh.size} safe declarations from {count} modules above Mathlib ({skipped} compiler-generated unsafe or partial auxiliary declarations skipped)."
   else
     IO.println s!"Replaying {fresh.size} constants into the kernel on top of Mathlib."
   let checked ← MinMaxReplay.replay fresh base.toKernelEnv
   for n in roots do
-    if base.contains n || !(checked.find? n matches some (.thmInfo _)) then
+    if isBase n || base.contains n || !(checked.find? n matches some (.thmInfo _)) then
       throw <| IO.userError s!"theorem {n} missing after replay"
     IO.println s!"Kernel replay passed for {n}"
   return 0
