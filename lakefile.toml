@@ -1,100 +1,15 @@
-name = "minmax_correlation_clustering"
+name = "polylog"
 version = "0.1.0"
-defaultTargets = ["MinMaxCorrelationClustering"]
+defaultTargets = ["Polylog"]
+
+[leanOptions]
+warningAsError = true
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "5c0c94b3f563ed756b48b9439788c53b0d56a897" # Mathlib v4.20.1
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
-# Library modules of the correlation clustering development that the machine
-# proof imports, copied unchanged. Built with Lean's default options.
-# `.+` selects every module below CorrelationClustering/ (there is no root file).
 [[lean_lib]]
-name = "CorrelationClustering"
-globs = ["CorrelationClustering.+"]
-
-# The 68 generated machine modules (PBase ... PSky). See machine/README.md.
-[[lean_lib]]
-name = "AstraMachine"
-srcDir = "machine"
-leanOptions = { maxHeartbeats = 800000 }
-moreLeanArgs = ["-DwarningAsError=true"]
-globs = [
-  "PArbor",
-  "PArith",
-  "PBase",
-  "PBeam",
-  "PBird",
-  "PBloom",
-  "PBole",
-  "PBough",
-  "PBud",
-  "PCanopy",
-  "PChild",
-  "PClock",
-  "PControl",
-  "PCramer",
-  "PCrown",
-  "PCull",
-  "PExact",
-  "PFacet",
-  "PFlare",
-  "PFlight",
-  "PGap",
-  "PGate",
-  "PGem",
-  "PGlow",
-  "PGraft",
-  "PHandoff",
-  "PHarvest",
-  "PHusk",
-  "PIris",
-  "PJewel",
-  "PJoint",
-  "PKnot",
-  "PLamp",
-  "PLens",
-  "PLensFace",
-  "PLimb",
-  "PLumen",
-  "POpal",
-  "PPeriphery",
-  "PPetal",
-  "PPrism",
-  "PQuill",
-  "PRay",
-  "PRect",
-  "PRegion",
-  "PRelay",
-  "PRind",
-  "PSap",
-  "PScore",
-  "PShell",
-  "PShoot",
-  "PSift",
-  "PSky",
-  "PSlate",
-  "PSpan",
-  "PSpool",
-  "PSprout",
-  "PState",
-  "PStem",
-  "PStorage",
-  "PSweep",
-  "PTip",
-  "PTrunk",
-  "PTwig",
-  "PVine",
-  "PWeave",
-  "PWing",
-  "PWord"
-]
-
-# The final theorems: astra_minmax (MinMaxCorrelationClustering.lean) and
-# astra_eventual (MinMaxCorrelationClustering/Eventual.lean).
-[[lean_lib]]
-name = "MinMaxCorrelationClustering"
-leanOptions = { maxHeartbeats = 800000 }
-moreLeanArgs = ["-DwarningAsError=true"]
-globs = ["MinMaxCorrelationClustering.*"]
+name = "Polylog"
+allowNonModules = true
