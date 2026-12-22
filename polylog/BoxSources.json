@@ -1,0 +1,22 @@
+{
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Row.lean": "bae0e7c22ca49f7c6db49fab9c16e163cea95235",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/KindRows.lean": "df9e6b3db1b18098ddc33f487d2a0778eb3015a7",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/CutMatrix.lean": "da9ed7633d871faf2529a22d4e485c50de4f9af9",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/QuadSmulVec.lean": "1bc699269f45161d63f3404fa5cc3d5e0376c9ce",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/SqNorm.lean": "5e964162e7b9f065ee1afc7bc297f3d930286f57",
+  "OAI/Combinatorics/KMedianRecovery/Strictness/NormalizedDual.lean": "b7fed69a1a68940072046d93fde7eb641373c7f4",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/GridFloor.lean": "3c8f40d0ed6f7cd505227f4a883e5913875a042b",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/RealVector.lean": "f56f9b18e0dee4bfc5d5bb6f91a6774b9d4329f5",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/InflationPos.lean": "94a6e9bc21a2148317294e9e641fa043f2250087",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/CenterUpdate.lean": "07dde57e50f65a91b70299950daba9d91d889b95",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/RationalInflatedShape.lean": "15ba351e03be84223c9ed8d817b0eaef9f514a3b",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/FormTrans.lean": "2cf92e65d0de07e8be00a13b2edb6eb233cef284",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/State.lean": "ce0c00b135cc0035fa9d296ddee17a58baff29ad",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/IterationBlocks.lean": "0a3137bf9c6acaa3ab244fd4a651437f5d47d89d",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/InitialState.lean": "23843b4c594ed6073ca2d42f1993ad255e4688f4",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/BoundRow.lean": "f034168febb286e7ee56f5d7d620847d922d973c",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/DataHeight.lean": "adec4333e7f409a47bc83ac64b260325c835a47f",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Height.lean": "5d1d418afa53accbece9aae2c364563ec91b8552",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Grid.lean": "f87d061d8ed55a01f6880e3af911fe0a823459fa",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/VectorHeight.lean": "5f0f65e7d3d59d7e2b836877e433a29748efcfc9"
+}

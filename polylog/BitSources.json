@@ -1,0 +1,22 @@
+{
+  "OAI/Combinatorics/KMedianRecovery/Encoding/Encode2.lean": "986d2a61df59a2a15826f0654a90029b91c21e13",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/DivNatWords.lean": "ded763afd4b749b2f692b59e8fe7a72ec127fa00",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/NumAbs.lean": "c1c716c814ca37740a4e73ff5bcbee44aa685224",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/Words.lean": "69dcd77194da2fef76587d640924bbb6408a4d58",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Basic.lean": "35fce849f73a0c201b4930713aa67138127bccb6",
+  "OAI/Combinatorics/KMedianRecovery/Machines/LoopInput.lean": "e46075cb56ae093ed18c83fa9227c9b5e458b290",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/OptionEncode.lean": "edc97c6e83e27b974b73edf002022e9fce0a11e5",
+  "OAI/Combinatorics/KMedianRecovery/Branching/CopyComputes.lean": "f4484bca51707f0340d0f7d8357836eb158b7278",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/RowEncode.lean": "21fe3f7f1f49b3765eb26c9f669af34c8316617d",
+  "OAI/Combinatorics/KMedianRecovery/Machines/LoopInput2.lean": "bce9fc46b9a50e9f3cc0cd70323200361e1b6390",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/GetRow2.lean": "01e660f8e7b82c15dd6d5a91ec66197fc95883d6",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Next.lean": "78157290f1a50e39445b02196191e6d285f55881",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack5.lean": "09febaa277c0d37f3ea2483ae126167cfbf64b39",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack6.lean": "eb2832bfb739c1bf5edf158f8fdb4f5d4575001c",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack7.lean": "62f3bd1f6ba33d3226dd180dd331c34b8eeccf06",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack8.lean": "05de85f96ee2760c39e48c43ecf7f75013e6e3e6",
+  "OAI/Combinatorics/KMedianRecovery/Encoding/Encode3.lean": "38eb48d9c8457728fbd963264483114a48d392be",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack9.lean": "ad0fe48cea53c7753f85cafd38da50c088e84515",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/BoundOp.lean": "1e0797c428949cf7467223adbec112628cfd3e2e",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/BoundedDecision.lean": "c663d2191bda2e5a586b4cf908f3eb4e7b38e8de"
+}

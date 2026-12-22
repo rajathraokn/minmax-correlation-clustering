@@ -1,4 +1,23 @@
-# A deterministic O_ε(n^ε)-approximation for unweighted min-max correlation clustering, formalized in Lean
+# Min-max correlation clustering on general graphs
+
+**For every fixed ε > 0, a deterministic polynomial-time algorithm achieves an
+O<sub>ε</sub>((log(2n))<sup>3+ε</sup>) approximation on feasible weighted graphs.**
+The [Lean theorem](polylog/Polylog/BinaryAlgorithm.lean#L11) gives one binary
+program and one polynomial clock for all inputs at that ε. It compares the
+output with every feasible partition, including those of cost zero.
+
+[Theorem and scope](polylog/README.md) · [Proof outline](polylog/ALGORITHM.md) · [Reproduce the check](polylog/README.md#verification) · [Kernel replay](polylog/audits/kernel-replay.txt)
+
+| Formalization | Approximation | Time guarantee | Build directory |
+|---|---|---|---|
+| [Weighted graphs](polylog/README.md) | O<sub>ε</sub>((log(2n))<sup>3+ε</sup>) | Polynomial in the input bit length for each fixed ε > 0 | `polylog/` with Lean 4.37.0 |
+| [Unweighted graphs](MinMaxCorrelationClustering.lean) | O<sub>ε</sub>(n<sup>ε</sup>) | n<sup>O(1/ε)</sup> for 0 < ε ≤ 1 | Repository root with Lean 4.20.1 |
+
+These are separate Lake projects. Run the commands for the weighted result
+from [polylog/](polylog/). The rest of this page documents the earlier
+unweighted result and its explicit dependence on ε in the runtime exponent.
+
+## Earlier unweighted approximation
 
 The repository contains a Lean 4 proof that, for every fixed ε > 0, vertex-wise min-max correlation clustering on general unweighted signed graphs has a deterministic algorithm with approximation factor O_ε(n^ε) and running time n^{O(1/min(ε,1))}, that is, n^{O(1/ε)} for 0 < ε ≤ 1. For each ε the algorithm is a single Turing machine in Mathlib's multi-stack `TM2` model, and its running time is counted in machine steps. The constant in the exponent of the running time does not depend on ε. The running time and the output of the machine are proved for graphs with n ≥ 2 vertices; graphs with at most one vertex have no edges, and the theorem says nothing about the machine on them.
 
@@ -35,7 +54,8 @@ The Lean proof was completed on 17 December 2026.
 |---|---|
 | O(√n) | Charikar, Gupta and Schwartz [CGS17] (weighted graphs, deterministic) |
 | O(√(n log n)) | Kalhan, Makarychev and Zhou [KMZ19] (a paper on all ℓ_q vertex objectives) |
-| O_ε(n^ε), time n^{O(1/ε)} for 0 < ε ≤ 1 | This repository (unweighted graphs, deterministic, formally verified) |
+| O_ε(n^ε), time n^{O(1/ε)} for 0 < ε ≤ 1 | Root project (unweighted graphs, deterministic, formally verified) |
+| O_ε((log(2n))^{3+ε}) | [Polylog project](polylog/README.md) (weighted graphs, deterministic, formally verified) |
 
 Apart from this repository, our literature search found no polynomial-time bound for general graphs better than O(√n) [CGS17]. The search was not exhaustive, so we do not claim that no better bound has been published.
 

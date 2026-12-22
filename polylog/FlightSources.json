@@ -1,0 +1,9 @@
+{
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Freeze.lean": "81ffebd27563dcb93b2676259410f556fd6d3725",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/CommonDen.lean": "7410eafbfdbce28b24e256e481e70d4bdeb2abea",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Iterate.lean": "a320b0b42517c80f4965e3efa29b9e40f50bd62d",
+  "OAI/Combinatorics/KMedianRecovery/Machines/LoopInput.lean": "e46075cb56ae093ed18c83fa9227c9b5e458b290",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/GetRow2.lean": "01e660f8e7b82c15dd6d5a91ec66197fc95883d6",
+  "OAI/Combinatorics/KMedianRecovery/Machines/LoopInput2.lean": "bce9fc46b9a50e9f3cc0cd70323200361e1b6390",
+  "OAI/Combinatorics/KMedianRecovery/Recovery/Pack4.lean": "efcdc9c20fe7b00faac1b34049d1f0fd3d1f81f7"
+}
